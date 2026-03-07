@@ -52,7 +52,7 @@ Once built, start the containers in detached mode (in the background).
 ```bash
 docker-compose up -d
 ```
-The app will automatically spin up the FastAPI backend and a production-ready Nginx container hosting the React frontend. The app will be available at `http://localhost:5173`.
+The app will automatically spin up the FastAPI backend and a production-ready Nginx container hosting the React frontend. The app will be available at `http://localhost:8080`. (This port is used to avoid conflicts with the local development server).
 
 **Helpful Docker Commands:**
 - **View Logs:** If you want to see the live logs for the application, run:
