@@ -2,7 +2,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { ResultsDashboard } from './ResultsDashboard';
-import { CalculatorResponse } from '../api/client';
+import type { CalculatorResponse } from '../api/client';
 
 const mockData: CalculatorResponse = {
     magic_number: 1000000,
