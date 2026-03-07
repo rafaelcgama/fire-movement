@@ -41,10 +41,28 @@ To run the full stack locally, you need to start both the backend server and the
 ### 1. Start with Docker (Recommended)
 The easiest way to run the entire application stack is using Docker Compose. Make sure you have added your Google Gemini API Key to `backend/.env`.
 
+**Step 1: Build the Application**
+First, build the Docker images for both the frontend and backend.
 ```bash
-docker-compose up -d --build
+docker-compose build
 ```
-This will automatically spin up the FastAPI backend and a production-ready Nginx container hosting the React frontend. The app will be available at `http://localhost:5173`.
+
+**Step 2: Run the Application**
+Once built, start the containers in detached mode (in the background).
+```bash
+docker-compose up -d
+```
+The app will automatically spin up the FastAPI backend and a production-ready Nginx container hosting the React frontend. The app will be available at `http://localhost:5173`.
+
+**Helpful Docker Commands:**
+- **View Logs:** If you want to see the live logs for the application, run:
+  ```bash
+  docker-compose logs -f
+  ```
+- **Stop the Application:** When you are done testing, you can stop the containers with:
+  ```bash
+  docker-compose down
+  ```
 
 ---
 
