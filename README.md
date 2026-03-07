@@ -38,7 +38,19 @@ The FIRE Scenario Explorer is a full-stack web application divided into two dist
 
 To run the full stack locally, you need to start both the backend server and the frontend development proxy.
 
-### 1. Start the Backend
+### 1. Start with Docker (Recommended)
+The easiest way to run the entire application stack is using Docker Compose. Make sure you have added your Google Gemini API Key to `backend/.env`.
+
+```bash
+docker-compose up -d --build
+```
+This will automatically spin up the FastAPI backend and a production-ready Nginx container hosting the React frontend. The app will be available at `http://localhost:5173`.
+
+---
+
+### 2. Start Manually (Without Docker)
+
+#### Start the Backend
 *You will need a Google Gemini API Key saved in `backend/.env` (e.g., `GEMINI_API_KEY="your-key"`).*
 
 ```bash
@@ -50,7 +62,7 @@ uvicorn app.main:app --reload
 ```
 *For more details on backend development and testing, read the [Backend README](./backend/README.md).*
 
-### 2. Start the Frontend
+#### Start the Frontend
 *Requires Node.js 20+*
 
 Open a new terminal window:
