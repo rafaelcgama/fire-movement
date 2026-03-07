@@ -1,5 +1,5 @@
 import { describe, it, expect, vi, beforeEach } from 'vitest';
-import { calculateFIRE, CalculatorRequest } from './client';
+import { calculateFIRE, type CalculatorRequest } from './client';
 
 describe('client api', () => {
     beforeEach(() => {
@@ -19,14 +19,14 @@ describe('client api', () => {
     it('calls fetch with correct parameters and returns data on success', async () => {
         const mockResponse = { magic_number: 1000000 };
 
-        global.fetch = vi.fn().mockResolvedValue({
+        globalThis.fetch = vi.fn().mockResolvedValue({
             ok: true,
             json: async () => mockResponse,
         });
 
         const result = await calculateFIRE(mockRequest);
 
-        expect(global.fetch).toHaveBeenCalledWith('/api/v1/calculate', {
+        expect(globalThis.fetch).toHaveBeenCalledWith('/api/v1/calculate', {
             method: 'POST',
             headers: {
                 'Content-Type': 'application/json',
@@ -37,7 +37,7 @@ describe('client api', () => {
     });
 
     it('throws an error when response is not ok', async () => {
-        global.fetch = vi.fn().mockResolvedValue({
+        globalThis.fetch = vi.fn().mockResolvedValue({
             ok: false,
             status: 400,
             text: async () => 'Validation Error',
