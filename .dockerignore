@@ -40,3 +40,7 @@ test-results/
 playwright-report/
 blob-report/
 playwright/.cache/
+
+# Dependency Caches
+.vite/
+
