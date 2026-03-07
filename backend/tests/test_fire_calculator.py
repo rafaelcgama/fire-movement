@@ -107,3 +107,78 @@ class TestBuildTimeline:
         # Each year should be larger than the previous
         for i in range(1, len(timeline)):
             assert timeline[i].portfolio_value > timeline[i - 1].portfolio_value
+
+
+class TestCountryScenarios:
+    def test_build_country_scenarios_on_track(self):
+        from app.schemas.calculator import CalculatorRequest, RiskProfile, CountryCode
+        req = CalculatorRequest(
+            current_age=30,
+            target_retirement_age=65,
+            current_savings=500_000,
+            monthly_contribution=2000,
+            annual_retirement_spending=50_000,
+            risk_profile=RiskProfile.moderate,
+            countries=[CountryCode.portugal, CountryCode.mexico]
+        )
+        
+        from app.services.fire_calculator import build_country_scenarios
+        scenarios = build_country_scenarios(req, 500_000, 2000, 0.06)
+        
+        assert len(scenarios) == 2
+        # Portugal scenario
+        pt = next(s for s in scenarios if s.country == CountryCode.portugal)
+        assert pt.name == "Portugal"
+        assert pt.magic_number == pt.annual_cost / 0.04
+        assert pt.on_track is True
+
+    def test_build_country_scenarios_off_track(self):
+        from app.schemas.calculator import CalculatorRequest, RiskProfile, CountryCode
+        req = CalculatorRequest(
+            current_age=50,
+            target_retirement_age=55,
+            current_savings=10_000,
+            monthly_contribution=100,
+            annual_retirement_spending=100_000,
+            risk_profile=RiskProfile.conservative,
+            countries=[CountryCode.usa]
+        )
+        
+        from app.services.fire_calculator import build_country_scenarios
+        scenarios = build_country_scenarios(req, 10_000, 100, 0.04)
+        
+        ch = scenarios[0]
+        assert ch.country == CountryCode.usa
+        assert ch.on_track is False
+        assert ch.retirement_age_achieved is None
+
+
+class TestRunCalculation:
+    def test_run_calculation_complete_flow(self):
+        from app.schemas.calculator import CalculatorRequest, RiskProfile, CountryCode
+        from app.services.fire_calculator import run_calculation
+        
+        req = CalculatorRequest(
+            current_age=30,
+            target_retirement_age=60,
+            current_savings=100_000,
+            monthly_contribution=1500,
+            annual_retirement_spending=60_000,
+            risk_profile=RiskProfile.moderate,
+            countries=[CountryCode.thailand]
+        )
+        
+        res = run_calculation(req)
+        
+        assert "magic_number" in res
+        assert "projected_portfolio_at_retirement" in res
+        assert "on_track" in res
+        assert "surplus_or_shortfall" in res
+        assert "retirement_age_achieved" in res
+        assert "timeline" in res
+        assert "country_scenarios" in res
+        
+        assert res["magic_number"] == 1_500_000.0  # 60k / 0.04
+        assert len(res["timeline"]) == 41 # 30 to 70 inclusive
+        assert len(res["country_scenarios"]) == 1
+        assert res["country_scenarios"][0].country == CountryCode.thailand
