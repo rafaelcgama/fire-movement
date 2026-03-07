@@ -2,7 +2,7 @@ import { describe, it, expect, vi, beforeEach } from 'vitest';
 import { render, screen, fireEvent } from '@testing-library/react';
 import '@testing-library/jest-dom';
 import { InputForm } from './InputForm';
-import { CalculatorRequest } from '../api/client';
+import type { CalculatorRequest } from '../api/client';
 
 describe('InputForm', () => {
     const mockOnSubmit = vi.fn();
@@ -63,7 +63,6 @@ describe('InputForm', () => {
         fireEvent.click(brazilBtn);
 
         fireEvent.click(screen.getByRole('button', { name: /Calculate FIRE Scenarios/i }));
-        const submittedData = mockOnSubmit.mock.calls[0][0] as CalculatorRequest;
 
         // Default is USA, Thailand, Portugal (3 max). Clicking Brazil should replace one or just hit the max logic.
         // Wait, the logic is: [...prev, country].slice(0, 3)
